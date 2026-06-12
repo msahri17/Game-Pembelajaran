@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Informatika - SMPN 1 Melak</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .container { background: #1e293b; width: 100%; max-width: 800px; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 2px solid #38bdf8; text-align: center; position: relative; }
+        h1 { color: #38bdf8; margin-top: 0; font-size: 2rem; }
+        .btn-fs { position: absolute; top: 15px; right: 15px; background: #475569; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; }
+        .quote { background: #0f172a; padding: 15px; border-left: 5px solid #10b981; border-radius: 4px; text-align: left; font-style: italic; margin: 20px 0; font-size: 0.95rem; }
+        .form-group { margin: 20px 0; text-align: left; }
+        label { display: block; margin-bottom: 8px; color: #94a3b8; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 1rem; }
+        .btn-start { background: #10b981; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.3s; }
+        .btn-start:hover { background: #059669; transform: scale(1.02); }
+        .game-screen { display: none; }
+        .progress-bar { background: #334155; height: 20px; border-radius: 10px; overflow: hidden; margin: 20px 0; }
+        .progress-fill { background: #38bdf8; width: 0%; height: 100%; transition: 0.5s; }
+        .quiz-option { background: #334155; padding: 15px; margin: 10px 0; border-radius: 8px; cursor: pointer; text-align: left; border: 1px solid transparent; transition: 0.2s; }
+        .quiz-option:hover { background: #475569; border-color: #38bdf8; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <button class="btn-fs" onclick="toggleFullscreen()">[ 🖵 Fullscreen ]</button>
+    
+    <div id="welcomeScreen">
+        <h1>🖥️ REVOLUSI BINER: AGEN DIGITAL</h1>
+        <p style="color: #94a3b8;">Mata Pelajaran Informatika - Kelas IX SMP Negeri 1 Melak</p>
+        
+        <div class="quote">
+            "Halo Generasi Digital SMP Negeri 1 Melak! 🔥 Selamat datang di Dunia Biner! Hari ini kalian adalah agen rahasia yang akan memecahkan kode komputer. Jangan takut salah, mari kita taklukkan tantangan ini!" <br><br>
+            <strong>— Mr. MSG, S.Pd., Gr.</strong>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Lengkap Agen:</label>
+            <input type="text" id="playerName" placeholder="Ketik nama kamu di sini...">
+        </div>
+        <div class="form-group">
+            <label>Asal Sekolah:</label>
+            <input type="text" id="playerSchool" value="SMP Negeri 1 Melak" readonly style="color: #64748b;">
+        </div>
+
+        <button class="btn-start" onclick="mulaiPetualangan()">🚀 MULAI PETUALANGAN</button>
+    </div>
+
+    <div id="gameScreen" class="game-screen">
+        <h2 id="greetPlayer" style="color: #10b981;"></h2>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressText" style="font-size: 0.9rem; color: #94a3b8;">Progres Misi: 0%</p>
+        
+        <hr style="border-color: #334155; margin: 20px 0;">
+        
+        <h3>🟢 LEVEL 1: Gerbang Desimal (Tantangan Mudah)</h3>
+        <p style="font-size: 1.1rem; background: #0f172a; padding: 15px; border-radius: 8px;">
+            Misi 1: Berapakah nilai desimal dari angka biner <strong>10</strong>?
+        </p>
+        
+        <div class="quiz-option" onclick="jawab(false)">A. 1</div>
+        <div class="quiz-option" onclick="jawab(true)">B. 2  (Benar!)</div>
+        <div class="quiz-option" onclick="jawab(false)">C. 3</div>
+        <div class="quiz-option" onclick="jawab(false)">D. 4</div>
+    </div>
+</div>
+
+<script>
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    }
+
+    function mulaiPetualangan() {
+        const nama = document.getElementById('playerName').value;
+        if(nama.trim() === "") {
+            alert("Isi nama kamu dulu ya, Agen!");
+            return;
+        }
+        document.getElementById('welcomeScreen').style.display = 'none';
+        document.getElementById('gameScreen').style.display = 'block';
+        document.getElementById('greetPlayer').innerText = "Selamat Berjuang, Agen " + nama + "!";
+        
+        // Update progress awal
+        document.getElementById('progressFill').style.width = '11%';
+        document.getElementById('progressText').innerText = "Progres Misi: 11% (Level 1 - Tantangan Mudah)";
+    }
+
+    function jawab(isCorrect) {
+        if(isCorrect) {
+            alert("Luar Biasa! Jawabanmu BENAR. Jembatan Digital Level 1 Aktif! 🚀");
+            document.getElementById('progressFill').style.width = '33%';
+            document.getElementById('progressText').innerText = "Progres Misi: 33% (Menuju Tantangan Sedang...)";
+        } else {
+            alert("Aduh, kodenya salah! Coba ingat kembali konsep bilangan berpangkatnya ya.");
+        }
+    }
+</script>
+</body>
+</html>
